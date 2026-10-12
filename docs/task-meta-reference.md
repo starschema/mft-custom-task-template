@@ -26,15 +26,17 @@ The simplest valid `task-meta.json` has a display name and at least one input or
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `display_name` | string | Yes | Name shown in the task list UI. |
-| `description` | string | No | Short description of what the task does. |
-| `group` | string | No | Group name for organizing tasks in the UI. |
+| `display_name` | string | Yes | Name shown in the task list UI. At most 200 characters. |
+| `description` | string | No | Short description of what the task does. At most 1000 characters. |
+| `group` | string | No | Group name for organizing tasks in the UI. At most 200 characters. |
 | `group_index` | integer/null | No | Sort order within the group (lower = higher). Default: `null`. |
 | `major_version` | integer | No | Task version number. Increment when changing inputs/outputs. Default: `1`. |
 | `version_description` | string/null | No | Description of changes in this version (changelog). Default: `null`. |
 | `uses` | string[] | No | Service dependencies — see below. |
 | `inputs` | parameter[] | No | Input parameters the user fills in before running. |
 | `outputs` | parameter[] | No | Output parameters the task produces. |
+
+Uploads that exceed these limits are rejected with a validation error; check the lengths before packaging.
 
 ## Versioning
 
@@ -118,7 +120,7 @@ Each entry in `inputs` or `outputs` is a parameter object:
 | `id` | string | Yes | Unique identifier. Must match `^[a-zA-Z][a-zA-Z\d_]*$` (letters, digits, underscores; cannot start with a digit or underscore). |
 | `display_name` | string | Yes | Label shown in the UI. |
 | `type` | string | Yes | One of the 11 parameter types listed below. |
-| `description` | string | No | Help text shown to the user. |
+| `description` | string | No | Help text shown to the user in full; line breaks are kept. |
 | `required` | boolean | No | If `true`, the parameter must have a value. Defaults to `false`. |
 | `is_list` | boolean | No | If `true`, the parameter accepts multiple values. Defaults to `false`. |
 | `enum_values` | string[] | Enum only | List of allowed values. Required when `type` is `"Enum"`. |
