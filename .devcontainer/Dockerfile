@@ -17,11 +17,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN pip install --upgrade pip setuptools wheel
 
-# .NET 8 runtime for the C# JsonConverter binary (framework-dependent)
+# ASP.NET Core 10 runtime (includes the .NET 10 runtime) for the C# JsonConverter binary (framework-dependent)
 # Using install script because Microsoft's apt repo GPG key is not trusted on Debian Trixie
 RUN wget https://dot.net/v1/dotnet-install.sh -O dotnet-install.sh \
     && chmod +x dotnet-install.sh \
-    && ./dotnet-install.sh --channel 8.0 --runtime dotnet --install-dir /usr/share/dotnet \
+    && ./dotnet-install.sh --channel 10.0 --runtime aspnetcore --install-dir /usr/share/dotnet \
     && rm dotnet-install.sh \
     && ln -s /usr/share/dotnet/dotnet /usr/local/bin/dotnet
 

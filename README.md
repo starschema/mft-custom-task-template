@@ -58,7 +58,7 @@ CustomTaskTemplate/
     devcontainer.json
   src/
     task-meta.json      # Task metadata (inputs, outputs, services)
-    requirements.txt    # Your pip dependencies (mft is pre-installed)
+    requirements.txt    # Your pip dependencies (mft is installed automatically)
   dev-files/            # Local dev files (input.json, output.json) — gitignored
   docs/                 # Documentation
     task-meta-reference.md
@@ -126,9 +126,9 @@ Once your task is packaged with `mft package`, you upload the `.mft` file to Man
 1. **Registers the task** — extracts `task-meta.json` to learn the task's display name, group, parameters, and service dependencies. The task appears in the workflow editor UI.
 2. **Stores the archive** — keeps the `.mft` file for when a workflow triggers the task.
 3. **At execution time**, creates and runs a Docker container:
-   - Starts from a base image with Python, .NET runtime, and `mft` pre-installed.
-   - Mounts the extracted `.mft` archive into the container.
-   - Installs your dependencies with `pip install -r requirements.txt`.
+   - Starts from the Python image the administrator configured (by default `python:3.13-slim`); the container needs no .NET.
+   - Copies the extracted `.mft` archive into the container.
+   - Installs `mft-fortableau` (the version matching the task's major version) and your dependencies with `pip install -r requirements.txt`.
    - Sets environment variables (`MFT_SERVER_URL`, `MFT_AUTH_TOKEN`, `MFT_INPUT_FILE`, `MFT_OUTPUT_FILE`, etc.).
    - Writes the binary input parameter file with values from the workflow.
    - Runs `python main.py`.
@@ -182,7 +182,7 @@ The devcontainer uses Python 3.13. The `mft` package requires Python 3.10 or lat
 
 ### Why does the container need .NET?
 
-The `mft` package includes a C# binary (JsonConverter) that converts between JSON and the binary parameter format used by the workflow engine. In dev mode, this conversion happens automatically so you can work with readable JSON files. The .NET 8 runtime is required to execute this binary. You do not need to interact with it directly.
+The `mft` package includes a C# binary (JsonConverter) that converts between JSON and the binary parameter format used by the workflow engine. In dev mode, this conversion happens automatically so you can work with readable JSON files. The ASP.NET Core 10 runtime (which includes the .NET 10 runtime) is required to execute this binary. You do not need to interact with it directly. If the converter reports that .NET must be installed or updated, rebuild the devcontainer (`Dev Containers: Rebuild Container`) so it uses the current `.devcontainer/Dockerfile`.
 
 ### Can I use my own Python libraries?
 
