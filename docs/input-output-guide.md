@@ -58,6 +58,8 @@ Single getters return `None` if the parameter has no value set. List getters ret
 
 Each parameter can only be set once. Setting a parameter that has already been set raises an error.
 
+An Integer is a 32-bit value. Setting one outside -2147483648 to 2147483647 raises an error that names the parameter.
+
 ## Reading Objects
 
 `get_object(id)` returns a `ParameterObjectHandler` — a nested handler you can call the same getter methods on:

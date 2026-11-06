@@ -100,7 +100,7 @@ The container may run as a non-root user. Write only to paths you are given: you
 
 Local `dev` mode runs on your machine, with your network, your trust store, and your files. Inside MFT the task gets a clean container. The usual causes, in order:
 
-1. A file that exists locally was not packaged — see the subdirectory rule above, and check the file list printed by `mft package`.
+1. A file that exists locally was not packaged — see the subdirectory rule above, and check the file list and the archive size printed by `mft package`.
 2. A dependency is missing from `requirements.txt` because it happened to be installed in your devcontainer.
 3. A network path is reachable from your machine but not from the cluster or Docker host.
 4. Certificate trust, as described at the top of this page.

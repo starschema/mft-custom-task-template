@@ -47,7 +47,7 @@ This template is the starting point for building custom workflow tasks that run 
    ```bash
    mft package
    ```
-   This creates a `.mft` file you can upload to Manager for Tableau.
+   This creates a `.mft` file you can upload to Manager for Tableau. The command lists the files it packed and prints the archive size.
 
 ## Project Structure
 
@@ -92,7 +92,7 @@ All `.py` files at the project root and all files under `src/` (except `task-met
 | `mft validate-meta path/to/meta.json` | Validate a specific file. |
 | `mft generate-input` | Generate `dev-files/input.json` from metadata with TODO placeholders. |
 | `mft generate-input path/to/meta.json ./my-input.json` | Use explicit meta and output paths. |
-| `mft validate-input` | Validate `dev-files/input.json` against metadata (types, formats, required fields, TODOs). |
+| `mft validate-input` | Validate `dev-files/input.json` against metadata (types, formats, value ranges, required fields, TODOs). |
 | `mft validate-input ./my-input.json path/to/meta.json` | Use explicit input and meta paths. |
 | `mft package` | Package the task into a `.mft` file (filename derived from `display_name`). |
 | `mft package my_task.mft` | Package with a custom filename. |
@@ -113,6 +113,7 @@ All `.py` files at the project root and all files under `src/` (except `task-met
 - **Dev/test files** — `dev-files/` (your local test input/output), `.pytest_cache/`, `.tox/`, `.nox/`
 - **IDE and tooling** — `.devcontainer/`, `.vscode/`, `.git/`, `.github/`, `.mypy_cache/`
 - **Build artifacts** — `__pycache__/`, `.pyc`, `.pyo`, `.eggs/`, `*.egg-info/`
+- **Virtual environments** — every folder that holds a `pyvenv.cfg` file (`.venv/`, `venv/` or any other name), at any depth; the command names the folders it skipped
 - **Documentation** — `docs/`
 - **Non-code root files** — `README.md`, `.gitignore`, `.dockerignore`, etc. (only `.py` files are included from the project root)
 - **Symlinks** — skipped entirely to prevent path traversal
@@ -239,7 +240,7 @@ In dev mode, these arguments are always required because MFT initializes the bac
 
 ### What is the `.mft` file format?
 
-It is a standard ZIP archive with the extension `.mft`. It contains `task-meta.json`, `main.py`, `requirements.txt`, any additional `.py` files from the project root, and all files under `src/` (except `task-meta.json` and `requirements.txt` which are promoted to the root). Non-runtime directories (`.devcontainer`, `dev-files`, `docs`, `__pycache__`) are excluded. You can inspect it with any ZIP tool.
+It is a standard ZIP archive with the extension `.mft`. It contains `task-meta.json`, `main.py`, `requirements.txt`, any additional `.py` files from the project root, and all files under `src/` (except `task-meta.json` and `requirements.txt` which are promoted to the root). Non-runtime directories (`.devcontainer`, `dev-files`, `docs`, `__pycache__`, Python virtual environments) are excluded. You can inspect it with any ZIP tool.
 
 ### How does authentication work in dev mode vs production?
 

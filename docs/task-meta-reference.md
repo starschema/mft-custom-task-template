@@ -131,12 +131,12 @@ Each entry in `inputs` or `outputs` is a parameter object:
 | Type | JSON value example | Python type |
 |------|-------------------|-------------|
 | `String` | `"hello"` | `str` |
-| `Integer` | `42` | `int` |
+| `Integer` | `42` (32-bit: -2147483648 to 2147483647) | `int` |
 | `Double` | `3.14` | `float` |
 | `Boolean` | `true` | `bool` |
 | `Date` | `"2024-06-15"` | `datetime.date` |
 | `DateTime` | `"2024-06-15T10:30:00"` | `datetime.datetime` |
-| `TimeSpan` | `"01:30:00"` | `datetime.timedelta` |
+| `TimeSpan` | `"01:30:00"`, `"1.02:03:04.5"` (form `[-][d.]HH:MM:SS[.fffffff]`) | `datetime.timedelta` |
 | `Guid` | `"550e8400-e29b-41d4-a716-446655440000"` | `uuid.UUID` |
 | `Enum` | `"Info"` | `str` (must match an `enum_values` entry) |
 | `Binary` | *(base64 string)* | `bytes` |
