@@ -129,7 +129,7 @@ Once your task is packaged with `mft package`, you upload the `.mft` file to Man
 3. **At execution time**, creates and runs a Docker container:
    - Starts from the Python image the administrator configured (by default `python:3.13-slim`); the container needs no .NET.
    - Copies the extracted `.mft` archive into the container.
-   - Installs `mft-fortableau` (the version matching the task's major version) and your dependencies with `pip install -r requirements.txt`.
+   - Installs `mft-fortableau` (the newest version, or the newest of the major version the administrator set) and your dependencies with `pip install -r requirements.txt`.
    - Sets environment variables (`MFT_SERVER_URL`, `MFT_AUTH_TOKEN`, `MFT_INPUT_FILE`, `MFT_OUTPUT_FILE`, etc.).
    - Writes the binary input parameter file with values from the workflow.
    - Runs `python main.py`.
